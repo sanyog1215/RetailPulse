@@ -1,0 +1,34 @@
+# Python environments & caches
+.venv/
+venv/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Testing & Jupyter
+.pytest_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Local secrets & environment variables
+.env
+.env.*
+!.env.example
+
+# Data artifacts (raw CSVs & processed exports stay local)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Power BI temp/lock files & OS noise
+*.pbix~
+*.pbit~
+.DS_Store
+Thumbs.db
