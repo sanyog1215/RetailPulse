@@ -14,12 +14,11 @@ Marketplace teams frequently struggle with fragmented transactional extracts whe
 
 ```mermaid
 flowchart LR
-    CSV["Olist Source CSVs (9 files, 1,550,922 rows)<br/>data/raw/ (local only, gitignored)"]
-    -->|Python 3.12 + Pandas Chunked Profiler| P1["Phase 1A/1B Profiling & 3NF Design<br/>reports/ & docs/"]
-    CSV -->|SHA-256 Audited Python ETL| RAW["PostgreSQL 17: raw schema<br/>9 TEXT Staging Tables + Ingestion Audit"]
-    RAW -->|Idempotent SQL Transformations| CORE["PostgreSQL 17: core schema<br/>9 Normalized 3NF Tables & Constraints"]
-    CORE -->|11 Grain-Locked Ordinary Views| ANALYTICS["PostgreSQL 17: analytics schema<br/>4 Fact Views + 7 Analytical Marts"]
-    ANALYTICS -->|Import Mode via Npgsql| PBI["Power BI Desktop (bi/RetailPulse.pbix)<br/>4 Pages · 40 Visuals · Unidirectional Star Schema"]
+    CSV["Olist Source CSVs<br/>9 files · 1,550,922 rows<br/>data/raw/ (gitignored)"] -->|Python 3.12 + Pandas Profiler| P1["Phase 1A/1B Profiling & 3NF Design<br/>reports/ & docs/"]
+    CSV -->|SHA-256 Audited Python ETL| RAW["PostgreSQL 17: raw<br/>9 TEXT Staging Tables + Audit"]
+    RAW -->|Idempotent SQL Transform| CORE["PostgreSQL 17: core<br/>9 Normalized 3NF Tables"]
+    CORE -->|11 Grain-Locked Views| ANALYTICS["PostgreSQL 17: analytics<br/>4 Fact Views + 7 Marts"]
+    ANALYTICS -->|Import Mode via Npgsql| PBI["Power BI Desktop (RetailPulse.pbix)<br/>4 Pages · 40 Visuals · 1:N Star Schema"]
 ```
 
 ---
@@ -59,16 +58,20 @@ flowchart LR
 Interactive workbook: [`bi/RetailPulse.pbix`](bi/RetailPulse.pbix) (`69.14 MiB` / `72,503,771` bytes, Import mode, Brazilian BRL formatting `R$ 15.843.553,24`).
 
 ### Page 1 — Executive Overview
-![Page 1 — Executive Overview](bi/screenshots/page1_executive_overview.png)
+
+![Executive Overview](bi/screenshots/page1_executive_overview.png)
 
 ### Page 2 — Customer Intelligence
-![Page 2 — Customer Intelligence](bi/screenshots/page2_customer_intelligence.png)
+
+![Customer Intelligence](bi/screenshots/page2_customer_intelligence.png)
 
 ### Page 3 — Product & Seller Performance
-![Page 3 — Product & Seller Performance](bi/screenshots/page3_product_seller_performance.png)
+
+![Product & Seller Performance](bi/screenshots/page3_product_seller_performance.png)
 
 ### Page 4 — Delivery & Logistics
-![Page 4 — Delivery & Logistics](bi/screenshots/page4_delivery_logistics.png)
+
+![Delivery & Logistics](bi/screenshots/page4_delivery_logistics.png)
 
 ---
 
