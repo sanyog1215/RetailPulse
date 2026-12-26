@@ -1,0 +1,97 @@
+erDiagram
+    PRODUCT_CATEGORIES ||--o{ PRODUCTS : "categorizes (nullable)"
+    GEOLOCATION_BY_ZIP ||--o{ CUSTOMERS : "locates (100% FK via 162 placeholders)"
+    GEOLOCATION_BY_ZIP ||--o{ SELLERS : "locates (100% FK via 162 placeholders)"
+    CUSTOMERS ||--|| ORDERS : "places (1:1 per customer_id)"
+    ORDERS ||--o{ ORDER_ITEMS : "contains (0..N; 775 have 0)"
+    PRODUCTS ||--o{ ORDER_ITEMS : "sold_in (0..N)"
+    SELLERS ||--o{ ORDER_ITEMS : "fulfills (0..N)"
+    ORDERS ||--o{ ORDER_PAYMENTS : "paid_by (0..N; 1 has 0)"
+    ORDERS ||--o{ ORDER_REVIEWS : "reviewed_in (0..N; 768 have 0)"
+
+    PRODUCT_CATEGORIES {
+        text category_name_pt PK "73 rows (71 translated + 2 untranslated)"
+        text category_name_en UK "NULL for 2 untranslated categories"
+        boolean is_translation_missing
+    }
+
+    GEOLOCATION_BY_ZIP {
+        char_5 zip_code_prefix PK "19,177 rows (19,015 observed + 162 placeholders)"
+        numeric median_lat "NULL for 162 placeholders & 4 out-of-bbox zips"
+        numeric median_lng "NULL for 162 placeholders & 4 out-of-bbox zips"
+        text canonical_city "Deterministic modal city; NULL if placeholder"
+        char_2 canonical_state "Deterministic modal state; NULL if placeholder"
+        integer dedup_point_count
+        integer bbox_valid_point_count
+        integer out_of_bbox_point_count
+        boolean has_city_ambiguity
+        boolean has_state_ambiguity
+        boolean is_placeholder
+    }
+
+    CUSTOMERS {
+        text customer_id PK "Source-record key (99,441 rows)"
+        text customer_unique_id "Persistent buyer ID (96,096 distinct; indexed)"
+        char_5 customer_zip_code_prefix FK
+        text customer_city
+        char_2 customer_state
+    }
+
+    SELLERS {
+        text seller_id PK "3,095 rows"
+        char_5 seller_zip_code_prefix FK
+        text seller_city
+        char_2 seller_state
+    }
+
+    PRODUCTS {
+        text product_id PK "32,951 rows"
+        text product_category_name FK "NULL for 610 products"
+        integer product_name_length "Source typo: lenght"
+        integer product_description_length "Source typo: lenght"
+        integer product_photos_qty
+        integer product_weight_g
+        integer product_length_cm
+        integer product_height_cm
+        integer product_width_cm
+    }
+
+    ORDERS {
+        text order_id PK "99,441 rows"
+        text customer_id UK,FK "1:1 with customers"
+        text order_status
+        timestamp order_purchase_timestamp
+        timestamp order_approved_at "NULL in 160 rows"
+        timestamp order_delivered_carrier_date "NULL in 1,783 rows"
+        timestamp order_delivered_customer_date "NULL in 2,965 rows"
+        timestamp order_estimated_delivery_date
+        boolean has_chronological_anomaly
+    }
+
+    ORDER_ITEMS {
+        text order_id PK,FK
+        integer order_item_id PK "Line sequence 1..21"
+        text product_id FK
+        text seller_id FK
+        timestamp shipping_limit_date
+        numeric price
+        numeric freight_value
+    }
+
+    ORDER_PAYMENTS {
+        text order_id PK,FK
+        integer payment_sequential PK "Payment sequence 1..29"
+        text payment_type
+        integer payment_installments
+        numeric payment_value
+    }
+
+    ORDER_REVIEWS {
+        text review_id PK "Non-unique alone (98,410 distinct)"
+        text order_id PK,FK "547 orders have >1 review"
+        smallint review_score "1..5"
+        text review_comment_title "88.34% NULL"
+        text review_comment_message "58.73% NULL"
+        timestamp review_creation_date
+        timestamp review_answer_timestamp
+    }

@@ -16,19 +16,36 @@ dist/
 htmlcov/
 .ipynb_checkpoints/
 
-# Local secrets & environment variables
+# Local secrets, certificates & environment variables
 .env
 .env.*
 !.env.example
+*.pem
+*.key
 
-# Data artifacts (raw CSVs & processed exports stay local)
+# Temporary logs, dumps & database backups
+*.log
+logs/
+*.bak
+*.dump
+*.sql.gz
+backups/
+
+# Data artifacts & archives (raw CSVs, archives & processed exports stay local)
 data/raw/*
 !data/raw/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
+*.zip
+*.tar
+*.gz
+*.7z
 
-# Power BI temp/lock files & OS noise
+# Power BI temp/cache/project files & OS noise (preserve .pbix and screenshots/)
 *.pbix~
 *.pbit~
+*.pbip
+*.abf
+.pbi/
 .DS_Store
 Thumbs.db

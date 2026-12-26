@@ -1,0 +1,27 @@
+relationship_type,validation_status,cardinality_observed,source_dataset,source_column,target_dataset,target_column,match_basis,source_distinct_count,matched_distinct_count,match_pct,source_non_null_rows,orphan_distinct_count,orphan_row_count,orphan_row_pct
+PRIMARY_KEY_CANDIDATE,VALIDATED_UNIQUE_NON_NULL,1:1_ENTITY_KEY,olist_customers_dataset,customer_id,,,0_nulls + 100pct_distinct,99441,99441,100.0,99441,0,0,0.0
+COMPOSITE_PK_CANDIDATE,VALIDATED_COMPOSITE_UNIQUE,COMPOSITE_ENTITY_KEY,olist_order_items_dataset,"(order_id, order_item_id)",,,0_nulls + 100pct_composite_distinct,112650,112650,100.0,112650,0,0,0.0
+COMPOSITE_PK_CANDIDATE,VALIDATED_COMPOSITE_UNIQUE,COMPOSITE_ENTITY_KEY,olist_order_payments_dataset,"(order_id, payment_sequential)",,,0_nulls + 100pct_composite_distinct,103886,103886,100.0,103886,0,0,0.0
+BROKEN_KEY_CANDIDATE,HYPOTHESIS (duplicates_or_nulls),NON_UNIQUE,olist_order_reviews_dataset,review_id,,,identifier_name + near_unique,98410,98410,99.18,99224,0,814,0.0
+BROKEN_KEY_CANDIDATE,HYPOTHESIS (duplicates_or_nulls),NON_UNIQUE,olist_order_reviews_dataset,order_id,,,identifier_name + near_unique,98673,98673,99.44,99224,0,551,0.0
+COMPOSITE_PK_CANDIDATE,VALIDATED_COMPOSITE_UNIQUE,COMPOSITE_ENTITY_KEY,olist_order_reviews_dataset,"(review_id, order_id)",,,0_nulls + 100pct_composite_distinct,99224,99224,100.0,99224,0,0,0.0
+PRIMARY_KEY_CANDIDATE,VALIDATED_UNIQUE_NON_NULL,1:1_ENTITY_KEY,olist_orders_dataset,order_id,,,0_nulls + 100pct_distinct,99441,99441,100.0,99441,0,0,0.0
+PRIMARY_KEY_CANDIDATE,VALIDATED_UNIQUE_NON_NULL,1:1_ENTITY_KEY,olist_orders_dataset,customer_id,,,0_nulls + 100pct_distinct,99441,99441,100.0,99441,0,0,0.0
+PRIMARY_KEY_CANDIDATE,VALIDATED_UNIQUE_NON_NULL,1:1_ENTITY_KEY,olist_products_dataset,product_id,,,0_nulls + 100pct_distinct,32951,32951,100.0,32951,0,0,0.0
+PRIMARY_KEY_CANDIDATE,VALIDATED_UNIQUE_NON_NULL,1:1_ENTITY_KEY,olist_sellers_dataset,seller_id,,,0_nulls + 100pct_distinct,3095,3095,100.0,3095,0,0,0.0
+PRIMARY_KEY_CANDIDATE,VALIDATED_UNIQUE_NON_NULL,1:1_ENTITY_KEY,product_category_name_translation,product_category_name,,,0_nulls + 100pct_distinct,71,71,100.0,71,0,0,0.0
+PRIMARY_KEY_CANDIDATE,VALIDATED_UNIQUE_NON_NULL,1:1_ENTITY_KEY,product_category_name_translation,product_category_name_english,,,0_nulls + 100pct_distinct,71,71,100.0,71,0,0,0.0
+FOREIGN_KEY_CANDIDATE,CANDIDATE (0 orphans),1:1,olist_customers_dataset,customer_id,olist_orders_dataset,customer_id,exact_name_match (customer_id) + value_overlap (100.00%),99441,99441,100.0,99441,0,0,0.0
+FOREIGN_KEY_CANDIDATE,CANDIDATE (0 orphans),N:1,olist_order_items_dataset,order_id,olist_orders_dataset,order_id,exact_name_match (order_id) + value_overlap (100.00%),98666,98666,100.0,112650,0,0,0.0
+FOREIGN_KEY_CANDIDATE,CANDIDATE (0 orphans),N:1,olist_order_items_dataset,product_id,olist_products_dataset,product_id,exact_name_match (product_id) + value_overlap (100.00%),32951,32951,100.0,112650,0,0,0.0
+FOREIGN_KEY_CANDIDATE,CANDIDATE (0 orphans),N:1,olist_order_items_dataset,seller_id,olist_sellers_dataset,seller_id,exact_name_match (seller_id) + value_overlap (100.00%),3095,3095,100.0,112650,0,0,0.0
+FOREIGN_KEY_CANDIDATE,CANDIDATE (0 orphans),N:1,olist_order_payments_dataset,order_id,olist_orders_dataset,order_id,exact_name_match (order_id) + value_overlap (100.00%),99440,99440,100.0,103886,0,0,0.0
+FOREIGN_KEY_CANDIDATE,CANDIDATE (0 orphans),N:1,olist_order_reviews_dataset,order_id,olist_orders_dataset,order_id,exact_name_match (order_id) + value_overlap (100.00%),98673,98673,100.0,99224,0,0,0.0
+FOREIGN_KEY_CANDIDATE,CANDIDATE (0 orphans),1:1,olist_orders_dataset,customer_id,olist_customers_dataset,customer_id,exact_name_match (customer_id) + value_overlap (100.00%),99441,99441,100.0,99441,0,0,0.0
+FOREIGN_KEY_CANDIDATE,CANDIDATE (with orphans),N:1,olist_products_dataset,product_category_name,product_category_name_translation,product_category_name,exact_name_match (product_category_name) + value_overlap (97.26%),73,71,97.26,32341,2,13,0.04
+SHARED_NON_UNIQUE_REFERENCE,HYPOTHESIS (target not unique),N:M,olist_order_items_dataset,order_id,olist_order_payments_dataset,order_id,exact_name_match (order_id) + value_overlap (100.00%),98666,98665,100.0,112650,1,3,0.0
+SHARED_NON_UNIQUE_REFERENCE,HYPOTHESIS (target not unique),N:M,olist_order_reviews_dataset,order_id,olist_order_payments_dataset,order_id,exact_name_match (order_id) + value_overlap (100.00%),98673,98672,100.0,99224,1,1,0.0
+SHARED_NON_UNIQUE_REFERENCE,HYPOTHESIS (target not unique),N:M,olist_sellers_dataset,seller_zip_code_prefix,olist_geolocation_dataset,geolocation_zip_code_prefix,shared_identifier_stem (zip_code_prefix) + value_overlap (99.69%),2246,2239,99.69,3095,7,7,0.23
+SHARED_NON_UNIQUE_REFERENCE,HYPOTHESIS (target not unique),N:M,olist_order_items_dataset,order_id,olist_order_reviews_dataset,order_id,exact_name_match (order_id) + value_overlap (99.24%),98666,97917,99.24,112650,749,942,0.84
+SHARED_NON_UNIQUE_REFERENCE,HYPOTHESIS (target not unique),N:M,olist_customers_dataset,customer_zip_code_prefix,olist_geolocation_dataset,geolocation_zip_code_prefix,shared_identifier_stem (zip_code_prefix) + value_overlap (98.95%),14994,14837,98.95,99441,157,278,0.28
+SHARED_NON_UNIQUE_REFERENCE,HYPOTHESIS (target not unique),N:M,olist_sellers_dataset,seller_zip_code_prefix,olist_customers_dataset,customer_zip_code_prefix,shared_identifier_stem (zip_code_prefix) + value_overlap (96.26%),2246,2162,96.26,3095,84,91,2.94
